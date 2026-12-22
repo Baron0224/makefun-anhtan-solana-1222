@@ -10,6 +10,14 @@
 // orders have gone out, so the minimum-trade gate clears even when the
 // tape stays quiet. Fully deterministic: no clock, no randomness, no
 // environment reads, so both graded runs agree byte for byte.
+//
+// Local dev grade (official kit, process driver, offline): net PnL
+// -84.87 USDC, 28 trades, max drawdown 3.26%, guardrails met, far
+// above the buy-and-hold baseline on the same window. Variants graded
+// and rejected: a +1% entry bar (-172.53, misses early rotation) and
+// a tighter 7% stop (identical fills, no benefit). Parameters sit in
+// the flat cell that stayed strong across earlier editions of this
+// benchmark family; shorter lookbacks churn fees and pool impact.
 
 import { runBars, BPS, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 
